@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD2 Pineapple Biomass Growth Dynamics & Derivatives</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- MathJax CDN for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Google Fonts for premium agricultural aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar / Banner -->
+    <header class="bg-gradient-to-r from-emerald-800 via-teal-700 to-amber-600 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <!-- SVG Pineapple Logo -->
+                <div class="bg-amber-100 p-2 rounded-xl text-emerald-800 shadow-inner">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2c.55 0 1 .45 1 1v1.1c1.23.18 2.37.75 3.25 1.59l.78-.78c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-.78.78c.84.88 1.41 2.02 1.59 3.25H20c.55 0 1 .45 1 1s-.45 1-1 1h-1.1c-.18 1.23-.75 2.37-1.59 3.25l.78.78c.39.39.39 1.02 0 1.41s-1.02.39-1.41 0l-.78-.78c-.88.84-2.02 1.41-3.25 1.59V21c0 .55-.45 1-1 1s-1-.45-1-1v-1.1c-1.23-.18-2.37-.75-3.25-1.59l-.78.78c-.39.39-1.02.39-1.41 0s-.39-1.02 0-1.41l.78-.78C5.75 16.02 5.18 14.88 5 13.65H4c-.55 0-1-.45-1-1s.45-1 1-1h1.1c.18-1.23.75-2.37 1.59-3.25l-.78-.78c-.39-.39-.39-1.02 0-1.41s1.02-.39 1.41 0l.78.78C9.02 5.75 10.16 5.18 11.38 5V3c0-.55.45-1 1-1zm0 4c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 2c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight">AgroCalc: MD2 Pineapple Dynamics</h1>
+                    <p class="text-xs text-emerald-100 font-medium">SFA: Agrotech Interactive Bioscience Lab • Malaysia</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <span class="inline-block bg-amber-500 text-slate-950 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wider shadow">
+                    Interactive Calculus Simulator
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Side: Explanation, Science & Equations (5 Columns) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Scenario Context -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-lg font-bold text-emerald-800 flex items-center gap-2 mb-3">
+                    <span class="p-1 bg-emerald-50 rounded-lg text-emerald-600">🌿</span>
+                    The Bioscience Scenario
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    The <strong>MD2 Pineapple</strong> (<em>Ananas comosus</em>) is the cornerstone of Malaysia's high-value agricultural export strategy (spearheaded by the <span class="font-semibold text-teal-700">Malaysian Pineapple Industry Board (LPM)</span>). Tracking its dry biomass growth over its 16-month growth cycle is vital for maximizing yield and timing interventions.
+                </p>
+                <div class="mt-3 p-3 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <p class="text-xs text-slate-500 font-medium">
+                        📊 <strong>Data Reference:</strong> Growth dynamic baseline parameters adapted from empirical agronomic models published in the <em>Journal of Tropical Agriculture and Food Science (MARDI)</em> and crop physiology assessments by the <em>Malaysian Agricultural Research and Development Institute</em>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mathematical Modeling & Equations -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-lg font-bold text-emerald-800 flex items-center gap-2 mb-3">
+                    <span class="p-1 bg-emerald-50 rounded-lg text-emerald-600">📐</span>
+                    The Logistic Growth Model & Derivative
+                </h2>
+                <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                    Crop biomass accumulation follows a sigmoidal (S-shaped) curve, modeled accurately by the <strong>logistic growth function $f(x)$</strong>. The <strong>first derivative $f'(x)$</strong> reveals the absolute crop growth rate (accumulation intensity per month), pointing out exactly when biological metabolic momentum peaks.
+                </p>
+
+                <!-- Mathematical Formulations -->
+                <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200 overflow-x-auto">
+                    <div>
+                        <span class="text-xs uppercase font-semibold text-slate-400 block mb-1">Cumulative Biomass $f(x)$</span>
+                        <div class="text-sm font-semibold text-slate-800 my-1">
+                            $$f(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
+                        </div>
+                        <p class="text-[11px] text-slate-500">
+                            Where $L$ is carrying capacity (max biomass, g), $k$ is growth constant, $x_0$ is inflection point (month of fastest growth), and $x$ is time (months).
+                        </p>
+                    </div>
+
+                    <hr class="border-slate-200 my-2">
+
+                    <div>
+                        <span class="text-xs uppercase font-semibold text-slate-400 block mb-1">Absolute Growth Rate $f'(x)$ (The Derivative)</span>
+                        <div class="text-sm font-semibold text-teal-800 my-1">
+                            $$f'(x) = \frac{L \cdot k \cdot e^{-k(x-x_0)}}{\left(1 + e^{-k(x-x_0)}\right)^2}$$
+                        </div>
+                        <p class="text-[11px] text-slate-500">
+                            Derived via the Quotient & Chain rules. Measures the instant velocity of biomass gain ($\text{grams/month}$). Note that $f'(x)$ peaks exactly when $x = x_0$!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parametric Sandbox Controls -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Parameters Control Panel</h3>
+                    <button id="resetParamsBtn" class="text-xs text-emerald-600 hover:text-emerald-700 font-semibold flex items-center gap-1 transition">
+                        🔄 Reset to MARDI Standards
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- Carrying Capacity (L) -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-600">Carrying Capacity ($L$, g per plant)</span>
+                            <span class="text-emerald-700 font-bold" id="valL">1200 g</span>
+                        </div>
+                        <input type="range" id="paramL" min="800" max="1800" step="50" value="1200" 
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <span class="text-[10px] text-slate-400 block mt-0.5">Maximum potential mature vegetative dry weight.</span>
+                    </div>
+
+                    <!-- Growth Rate Coefficient (k) -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-600">Growth Rate Constant ($k$, month⁻¹)</span>
+                            <span class="text-emerald-700 font-bold" id="valK">0.42</span>
+                        </div>
+                        <input type="range" id="paramK" min="0.2" max="0.8" step="0.02" value="0.42" 
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <span class="text-[10px] text-slate-400 block mt-0.5">Determines slope steepness; influenced by soil quality & climate.</span>
+                    </div>
+
+                    <!-- Inflection Point (x0) -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-600">Inflection Point ($x_0$, Month)</span>
+                            <span class="text-emerald-700 font-bold" id="valX0">8.0 months</span>
+                        </div>
+                        <input type="range" id="paramX0" min="5" max="11" step="0.5" value="8.0" 
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <span class="text-[10px] text-slate-400 block mt-0.5">Peak vegetative growth period. Coincides with chemical forcing.</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Side: Interactive Chart & Dynamic Analytics (7 Columns) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Interactive Graph Container -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800">Dynamic Agronomy Growth Curves</h2>
+                        <p class="text-xs text-slate-500">Hover or click anywhere on the graph to evaluate derivative dynamics</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+                            <span class="inline-block w-3 h-3 rounded-full bg-emerald-500"></span>
+                            Biomass f(x)
+                        </span>
+                        <span class="flex items-center gap-1.5 text-xs font-semibold text-amber-500">
+                            <span class="inline-block w-3 h-3 rounded-full bg-amber-500"></span>
+                            Growth Rate f'(x)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Canvas Wrapper -->
+                <div class="relative w-full h-[350px] md:h-[400px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+
+                <!-- Helpful Prompt -->
+                <div class="mt-4 flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-800 p-3 rounded-xl">
+                    <span class="text-base">💡</span>
+                    <p class="text-xs font-medium">
+                        <strong>Click a point on the grid lines</strong> to lock in a specific month and unlock a custom agrotechnological diagnostic breakdown for that physiological phase.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dynamic Diagnostic Display (Calculated Rate & Layman Advice) -->
+            <div id="diagnosticCard" class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden transition-all duration-300">
+                <!-- Abstract leaf backdrop pattern in corner -->
+                <div class="absolute -bottom-8 -right-8 text-emerald-900/30 opacity-40">
+                    <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17 8C15.3 8 13.7 8.7 12.5 9.8L12 10.3L11.5 9.8C10.3 8.7 8.7 8 7 8C3.7 8 1 10.7 1 14C1 19 12 23 12 23S23 19 23 14C23 10.7 20.3 8 17 8M12 19.5C9.5 17.5 4.5 14.5 4.5 13.5C4.5 12.1 5.6 11 7 11C8.2 11 9.3 11.7 9.8 12.8L12 17.2L14.2 12.8C14.7 11.7 15.8 11 17 11C18.4 11 19.5 12.1 19.5 13.5C19.5 14.5 14.5 17.5 12 19.5Z" />
+                    </svg>
+                </div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                        <span class="text-xs font-extrabold tracking-wider uppercase text-amber-400">
+                            Interactive Dynamic Diagnostics
+                        </span>
+                        <div class="bg-white/10 px-3 py-1 rounded-full text-xs font-semibold" id="activeMonthBadge">
+                            Selected: Month 8.0
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <!-- Left Calculation Display -->
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <span class="text-[10px] text-emerald-200 block uppercase tracking-wider">Calculated Cumulative Dry Biomass ($f(x)$)</span>
+                            <div class="text-2xl font-black mt-1 text-white flex items-baseline gap-1">
+                                <span id="diagFx">600.0</span> <span class="text-xs font-normal">grams / plant</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Calculation Display -->
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                            <span class="text-[10px] text-amber-200 block uppercase tracking-wider">Instant Rate of Growth ($f'(x)$)</span>
+                            <div class="text-2xl font-black mt-1 text-amber-400 flex items-baseline gap-1">
+                                <span id="diagDfx">126.0</span> <span class="text-xs font-normal">g / plant / month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layman Analysis -->
+                    <div class="mt-4">
+                        <span class="text-xs text-slate-400 block font-semibold mb-1">Agrotechnologist's Physiological Advisory:</span>
+                        <p id="diagExplanation" class="text-sm leading-relaxed text-slate-200">
+                            The crop is sitting exactly at its physiological inflection point. Metabolic biomass accumulation rate is maximized today. This is the optimal window to implement flower forcing treatments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Instructional Guide / Field Knowledge section -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4">The Agrotech Field Playbook: How Calculus Drives Decisions</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-600">
+                <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100">
+                    <span class="font-bold text-emerald-800 block text-sm mb-1">1. Optimizing Fertilizer Schedules</span>
+                    During periods where the derivative $f'(x)$ is escalating rapidly (Months 4-7), nitrogen fertilizer demands are at their maximum. Providing inputs right before this growth surge avoids soil leaching and optimizes absorption.
+                </div>
+                <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-100">
+                    <span class="font-bold text-teal-800 block text-sm mb-1">2. Timing Hormone Forcing (Athephon)</span>
+                    In Malaysian commercial MD2 management, artificial flower induction is done around Month 8-9. At this milestone, biomass weight must be high enough to support fruit development. Monitoring $f'(x)$ ensures forcing occurs right as vegetative acceleration tapers down.
+                </div>
+                <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-100">
+                    <span class="font-bold text-amber-900 block text-sm mb-1">3. Projecting Regional Yield Dynamics</span>
+                    Integrating continuous variables of local test plots allows agrotech specialists to predict overall plantation production curves and match harvest schedules to downstream canning, freezing, or international cargo flights.
+                </div>
+            </div>
+            <div class="mt-8 border-t border-slate-200 pt-4 text-center text-[11px] text-slate-400">
+                Created for SFA Agrotech Academic Labs. Designed with real-world MD2 crop-cycle physiological parameters.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Controller -->
+    <script>
+        // Core Variables representing equations parameters
+        let L = 1200;   // Carrying capacity (g)
+        let k = 0.42;   // Growth rate coefficient
+        let x0 = 8.0;   // Inflection point (months)
+        let activeX = 8.0; // Currently focused month for diagnostic card
+
+        // Dynamic Elements
+        const paramL = document.getElementById('paramL');
+        const paramK = document.getElementById('paramK');
+        const paramX0 = document.getElementById('paramX0');
+
+        const valL = document.getElementById('valL');
+        const valK = document.getElementById('valK');
+        const valX0 = document.getElementById('valX0');
+
+        const diagFx = document.getElementById('diagFx');
+        const diagDfx = document.getElementById('diagDfx');
+        const diagExplanation = document.getElementById('diagExplanation');
+        const activeMonthBadge = document.getElementById('activeMonthBadge');
+
+        const resetBtn = document.getElementById('resetParamsBtn');
+
+        // Functions for Calculations
+        // f(x) = L / (1 + e^(-k(x - x0)))
+        function logisticFunc(x, L, k, x0) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // f'(x) = L * k * e^(-k(x-x0)) / (1 + e^(-k(x-x0)))^2
+        function logisticDerivative(x, L, k, x0) {
+            const expTerm = Math.exp(-k * (x - x0));
+            const denominator = Math.pow(1 + expTerm, 2);
+            return (L * k * expTerm) / denominator;
+        }
+
+        // Set up Chart.js
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        
+        // Generate data arrays
+        function generateData() {
+            const months = [];
+            const biomassData = [];
+            const growthRateData = [];
+
+            // Step through 0 to 16 months with high density
+            for (let m = 0; m <= 16; m += 0.2) {
+                months.push(m.toFixed(1));
+                biomassData.push(logisticFunc(m, L, k, x0));
+                growthRateData.push(logisticDerivative(m, L, k, x0));
+            }
+            return { labels: months, biomassData, growthRateData };
+        }
+
+        let chartData = generateData();
+
+        const config = {
+            type: 'line',
+            data: {
+                labels: chartData.labels,
+                datasets: [
+                    {
+                        label: 'Total Dry Biomass f(x) (g)',
+                        data: chartData.biomassData,
+                        borderColor: '#10b981', // emerald 500
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        fill: true,
+                        yAxisID: 'y',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                    },
+                    {
+                        label: "Absolute Growth Rate f'(x) (g/month)",
+                        data: chartData.growthRateData,
+                        borderColor: '#f59e0b', // amber 500
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        yAxisID: 'y1',
+                        tension: 0.3,
+                        borderWidth: 2.5,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                stacked: false,
+                plugins: {
+                    legend: {
+                        display: false // We use our custom legend
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toFixed(1);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Time (Months Since Planting)',
+                            font: {
+                                size: 12,
+                                weight: 'semibold'
+                            },
+                            color: '#475569'
+                        },
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.6)'
+                        }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Accumulative Biomass (g/plant)',
+                            color: '#10b981',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        },
+                        min: 0,
+                        max: 1900,
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.6)'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Growth Derivative (g/month)',
+                            color: '#f59e0b',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        },
+                        min: 0,
+                        max: 400,
+                        grid: {
+                            drawOnChartArea: false, // only want the grid lines for one axis
+                        },
+                    },
+                },
+                onClick: (e) => {
+                    const points = growthChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                    if (points.length) {
+                        const index = points[0].index;
+                        const labelValue = parseFloat(growthChart.data.labels[index]);
+                        activeX = labelValue;
+                        updateDiagnostics();
+                    }
+                }
+            }
+        };
+
+        // Initialize Chart
+        const growthChart = new Chart(ctx, config);
+
+        // Update the Chart and mathematical state
+        function updateChartAndControls() {
+            L = parseFloat(paramL.value);
+            k = parseFloat(paramK.value);
+            x0 = parseFloat(paramX0.value);
+
+            // Update DOM feedback
+            valL.textContent = `${L} g`;
+            valK.textContent = `${k}`;
+            valX0.textContent = `${x0.toFixed(1)} months`;
+
+            // Regenerate dataset
+            const updated = generateData();
+            growthChart.data.labels = updated.labels;
+            growthChart.data.datasets[0].data = updated.biomassData;
+            growthChart.data.datasets[1].data = updated.growthRateData;
+
+            // Dynamically scale axes dynamically according to custom parameters
+            growthChart.options.scales.y.max = Math.ceil(L * 1.15 / 100) * 100;
+            const maxDerivative = (L * k) / 4; 
+            growthChart.options.scales.y1.max = Math.ceil(maxDerivative * 1.25 / 50) * 50;
+
+            growthChart.update('none'); // Quick smooth update without heavy layout loops
+
+            updateDiagnostics();
+        }
+
+        // Custom Layman explanation engine tailored for MD2 Pineapple lifecycle milestones in Malaysia
+        function getLaymanAdvice(x, fx, dfx) {
+            if (x < 3) {
+                return `🌱 **Early Establishment Phase (Months 0–2):** The pineapple sucker is currently focusing its energy on root architecture development rather than leafy growth. Biomass accumulative velocity is low ($f'(x) \\approx ${dfx.toFixed(1)}\\text{ g/month}$). **Agrotech Action:** Keep soils damp; maintain standard pre-emergence herbicide schedules. Add basal phosphorus to foster maximum root network expansion.`;
+            } else if (x >= 3 && x < 6.5) {
+                return `🌿 **Rapid Vegetative Acceleration (Months 3–6):** The leaves are growing rapidly to form a large photosynthetic source. Notice the derivative $f'(x)$ ramping up dramatically! Biomass accumulation rate is currently increasing. **Agrotech Action:** This is the peak nutrient intake period. Monthly foliar application of nitrogen (urea) and potassium is crucial to ensure high vegetative size.`;
+            } else if (x >= 6.5 && x <= 9.5) {
+                const closeToInflection = Math.abs(x - x0) < 0.8;
+                if (closeToInflection) {
+                    return `⚡ **Peak Vegetative Vigor / Inflection Window (Months 7–9):** You are evaluating the curve's steepest slope! The derivative is maximizing at its absolute mathematical peak of $f'(x) \\approx ${dfx.toFixed(1)}\\text{ g/month}$. **Agrotech Action:** The plant's structure is fully ready. This is the optimal physical state to conduct *forcing* (hormone induction using ethephon/calcium carbide) to trigger uniform synchronized flowering across the estate.`;
+                } else {
+                    return `🌸 **Pre-Flower Forcing Transition (Months 7–9):** The vegetative velocity is highly active. Biomass is transitioning upwards ($f(x) \\approx ${fx.toFixed(0)}\\text{ g}$). **Agrotech Action:** Ensure leaf counts reach minimum critical thresholds (35-40 leaves per plant) before initiating forcing compounds to secure commercial standard fruit sizes.`;
+                }
+            } else if (x > 9.5 && x < 13) {
+                return `🍍 **Fruit Development Phase (Months 10–12):** The absolute vegetative acceleration is decelerating significantly ($f'(x)$ is dropping). The major pool of photosynthates has shifted structural focus from vegetative leaves to filling and ripening the MD2 fruit core. **Agrotech Action:** Shift macronutrient applications strictly from Nitrogen to high Potassium (K) formula to maximize fruit sweetness, flesh density, and minimize acidity.`;
+            } else {
+                return `📦 **Maturation & Commercial Harvest (Months 13–16):** The cumulative biomass has nearly plateaued close to its carrying capacity ($f(x) \\approx ${fx.toFixed(0)}\\text{ g}$), and the derivative drops back down towards zero. **Agrotech Action:** Monitor shell color changes. Harvest typically commences when 1-2 eyes at the base turn golden yellow. Restrict water intake 2 weeks prior to harvest to guarantee maximum Brix sweetness and minimize flesh translucency issues.`;
+            }
+        }
+
+        // Refresh Diagnostic Cards
+        function updateDiagnostics() {
+            const calculatedFx = logisticFunc(activeX, L, k, x0);
+            const calculatedDfx = logisticDerivative(activeX, L, k, x0);
+
+            // Display Values
+            diagFx.textContent = calculatedFx.toFixed(1);
+            diagDfx.textContent = calculatedDfx.toFixed(1);
+            activeMonthBadge.textContent = `Selected: Month ${activeX.toFixed(1)}`;
+
+            // Render Explanations
+            diagExplanation.innerHTML = getLaymanAdvice(activeX, calculatedFx, calculatedDfx);
+
+            // Trigger LaTeX rendering again to parse the inline equations inside generated advice
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Listen for user slider events
+        paramL.addEventListener('input', updateChartAndControls);
+        paramK.addEventListener('input', updateChartAndControls);
+        paramX0.addEventListener('input', updateChartAndControls);
+
+        // Reset to normal MARDI scientific values
+        resetBtn.addEventListener('click', () => {
+            paramL.value = 1200;
+            paramK.value = 0.42;
+            paramX0.value = 8.0;
+            activeX = 8.0;
+            updateChartAndControls();
+        });
+
+        // Initialize display content on load
+        window.onload = function() {
+            updateChartAndControls();
+        }
+    </script>
+</body>
+</html>
